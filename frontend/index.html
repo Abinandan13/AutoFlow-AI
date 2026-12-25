@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoFlow AI — Intelligent Task Automation Platform</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Dark Navy/Charcoal Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">AutoFlow AI</span>
+          <span class="brand-sub">Automation Suite</span>
+        </div>
+        <button id="sidebar-close" class="icon-btn sidebar-close" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label">Overview</span>
+        <a href="#dashboard" class="nav-link active" data-view="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <span class="nav-section-label">Automation Modules</span>
+        <a href="#ai" class="nav-link" data-view="ai">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+          </svg>
+          <span>AI Processing</span>
+        </a>
+        <a href="#pdf" class="nav-link" data-view="pdf">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <span>PDF Automation</span>
+        </a>
+        <a href="#excel" class="nav-link" data-view="excel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/>
+            <line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="9" x2="15" y2="21"/>
+          </svg>
+          <span>Excel Automation</span>
+        </a>
+        <a href="#files" class="nav-link" data-view="files">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>File Organizer</span>
+        </a>
+        <a href="#email" class="nav-link" data-view="email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <span>Email Drafts</span>
+        </a>
+
+        <span class="nav-section-label">Records</span>
+        <a href="#history" class="nav-link" data-view="history">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span>Automation History</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="open-settings-btn" class="sidebar-settings-btn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>API Configuration</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="icon-btn menu-toggle" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">Dashboard</h1>
+            <p id="page-subtitle" class="page-subtitle">Real-time overview of your automation platform activity</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="health-pill" class="health-pill checking" type="button" title="Click to re-check backend connection">
+            <span class="status-dot"></span>
+            <span id="health-label">Checking API...</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- Offline Banner -->
+        <div id="api-offline-banner" class="alert alert-danger hidden" role="alert">
+          <div class="alert-content">
+            <strong>Backend unreachable.</strong>
+            <span>Unable to connect to <code id="offline-api-url">http://127.0.0.1:8000</code>. Ensure FastAPI is running and CORS permits this origin.</span>
+          </div>
+          <div class="alert-actions">
+            <button id="retry-connection-btn" class="btn btn-sm btn-secondary" type="button">Retry</button>
+            <button id="offline-settings-btn" class="btn btn-sm btn-primary" type="button">Configure URL</button>
+          </div>
+        </div>
+
+        <!-- VIEW: DASHBOARD -->
+        <section id="view-dashboard" class="view active" aria-labelledby="page-title">
+          <div class="section-toolbar">
+            <span class="muted-text" id="dashboard-last-updated">Synced from persistent history API</span>
+            <button id="dashboard-refresh-btn" class="btn btn-secondary btn-sm" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+              </svg>
+              <span>Refresh</span>
+            </button>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Total Operations</span>
+                <span class="kpi-icon blue">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </span>
+              </div>
+              <div id="kpi-total" class="kpi-value">—</div>
+              <div class="kpi-meta">All persisted executions</div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Successful</span>
+                <span class="kpi-icon green">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </span>
+              </div>
+              <div id="kpi-success" class="kpi-value">—</div>
+              <div id="kpi-success-rate" class="kpi-meta">Success rate: —</div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Failed</span>
+                <span class="kpi-icon red">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                </span>
+              </div>
+              <div id="kpi-failed" class="kpi-value">—</div>
+              <div class="kpi-meta">Requires review or retry</div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Active Modules</span>
+                <span class="kpi-icon purple">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                </span>
+              </div>
+              <div id="kpi-modules" class="kpi-value">—</div>
+              <div class="kpi-meta">Out of 5 automation engines</div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-grid">
+            <div class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Distribution by Module</h2>
+                  <p class="card-subtitle">Execution volume across AI, PDF, Excel, Files, and Email</p>
+                </div>
+              </div>
+              <div id="module-chart-wrap" class="chart-body">
+                <canvas id="module-chart" height="220"></canvas>
+                <div id="module-chart-fallback" class="chart-fallback hidden"></div>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Execution Status</h2>
+                  <p class="card-subtitle">Success vs. failed operation breakdown</p>
+                </div>
+              </div>
+              <div id="status-chart-wrap" class="chart-body chart-body-center">
+                <canvas id="status-chart" height="220"></canvas>
+                <div id="status-chart-fallback" class="chart-fallback hidden"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Activity</h2>
+                <p class="card-subtitle">Latest automation runs from SQLite history</p>
+              </div>
+              <a href="#history" class="btn btn-secondary btn-sm">View All History</a>
+            </div>
+            <div id="dashboard-recent-container" class="table-responsive">
+              <div class="empty-state">Loading recent operations...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: AI PROCESSING -->
+        <section id="view-ai" class="view">
+          <div class="tabs" role="tablist" aria-label="AI Processing tools">
+            <button class="tab-btn active" type="button" data-ai-tab="summarize" role="tab" aria-selected="true">Text Summarization</button>
+            <button class="tab-btn" type="button" data-ai-tab="generate" role="tab" aria-selected="false">Content Generation</button>
+          </div>
+
+          <!-- Summarize Panel -->
+          <div id="ai-panel-summarize" class="ai-panel active">
+            <div class="split-grid">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Summarize Text</h2>
+                    <p class="card-subtitle">Condense long articles, notes, or reports (max 20,000 chars)</p>
+                  </div>
+                </div>
+                <form id="ai-summarize-form" class="form-stack">
+                  <div class="form-group">
+                    <label for="ai-summarize-input">Source Text</label>
+                    <textarea id="ai-summarize-input" rows="10" maxlength="20000" placeholder="Paste the text you want AutoFlow AI to summarize..." required></textarea>
+                    <div class="field-meta">
+                      <span id="ai-summarize-count">0 / 20,000 characters</span>
+                    </div>
+                  </div>
+                  <div id="ai-summarize-error" class="inline-error hidden" role="alert"></div>
+                  <div class="btn-row">
+                    <button id="ai-summarize-submit" type="submit" class="btn btn-primary">
+                      <span class="btn-text">Summarize Text</span>
+                    </button>
+                    <button id="ai-summarize-clear" type="button" class="btn btn-secondary">Clear</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card output-card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Summary Output</h2>
+                    <p class="card-subtitle">Generated via <code>POST /api/ai/summarize</code></p>
+                  </div>
+                  <button id="ai-summarize-copy" type="button" class="btn btn-secondary btn-sm hidden">Copy</button>
+                </div>
+                <div id="ai-summarize-output" class="output-box empty">
+                  Submit text on the left to view the AI summary here.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generate Panel -->
+          <div id="ai-panel-generate" class="ai-panel">
+            <div class="split-grid">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Generate Content</h2>
+                    <p class="card-subtitle">Create structured drafts, notes, or briefs (max 5,000 chars)</p>
+                  </div>
+                </div>
+                <form id="ai-generate-form" class="form-stack">
+                  <div class="form-group">
+                    <label for="ai-generate-input">Prompt</label>
+                    <textarea id="ai-generate-input" rows="10" maxlength="5000" placeholder="Describe the content you would like to generate..." required></textarea>
+                    <div class="field-meta">
+                      <span id="ai-generate-count">0 / 5,000 characters</span>
+                    </div>
+                  </div>
+                  <div id="ai-generate-error" class="inline-error hidden" role="alert"></div>
+                  <div class="btn-row">
+                    <button id="ai-generate-submit" type="submit" class="btn btn-primary">
+                      <span class="btn-text">Generate Content</span>
+                    </button>
+                    <button id="ai-generate-clear" type="button" class="btn btn-secondary">Clear</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card output-card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Generated Output</h2>
+                    <p class="card-subtitle">Generated via <code>POST /api/ai/generate</code></p>
+                  </div>
+                  <button id="ai-generate-copy" type="button" class="btn btn-secondary btn-sm hidden">Copy</button>
+                </div>
+                <div id="ai-generate-output" class="output-box empty">
+                  Enter a prompt on the left to view the generated content here.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: PDF AUTOMATION -->
+        <section id="view-pdf" class="view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Upload PDF Document</h2>
+                <p class="card-subtitle">Extract embedded text across every page using PyMuPDF (max 10 MB, no OCR)</p>
+              </div>
+            </div>
+            <form id="pdf-upload-form" class="form-stack">
+              <div id="pdf-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Select or drop a PDF file">
+                <input id="pdf-file-input" type="file" accept=".pdf,application/pdf" class="file-input-hidden" />
+                <div class="dropzone-icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <div class="dropzone-title">Drop a PDF file here, or <span class="link-text">browse</span></div>
+                <div class="dropzone-sub" id="pdf-selected-name">Only .pdf files up to 10 MB are accepted</div>
+              </div>
+              <div id="pdf-error" class="inline-error hidden" role="alert"></div>
+              <div class="btn-row">
+                <button id="pdf-submit-btn" type="submit" class="btn btn-primary" disabled>
+                  <span class="btn-text">Extract PDF Text</span>
+                </button>
+                <button id="pdf-clear-btn" type="button" class="btn btn-secondary">Clear</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="pdf-result-section" class="result-stack hidden">
+            <div class="kpi-grid kpi-grid-3">
+              <div class="card kpi-card compact">
+                <span class="kpi-label">Original Filename</span>
+                <div id="pdf-meta-name" class="meta-value">—</div>
+              </div>
+              <div class="card kpi-card compact">
+                <span class="kpi-label">Total Pages</span>
+                <div id="pdf-meta-pages" class="kpi-value small">—</div>
+              </div>
+              <div class="card kpi-card compact">
+                <span class="kpi-label">Total Words</span>
+                <div id="pdf-meta-words" class="kpi-value small">—</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Extracted Text</h2>
+                  <p class="card-subtitle">Switch between combined output and page-by-page breakdown</p>
+                </div>
+                <div class="btn-row">
+                  <button id="pdf-copy-btn" type="button" class="btn btn-secondary btn-sm">Copy Text</button>
+                  <a id="pdf-download-link" href="#" class="btn btn-primary btn-sm" download>Download .txt</a>
+                </div>
+              </div>
+              <div class="tabs inline-tabs" role="tablist">
+                <button class="tab-btn active" type="button" data-pdf-view="combined">Combined Text</button>
+                <button class="tab-btn" type="button" data-pdf-view="pages">Page-by-Page</button>
+              </div>
+              <div id="pdf-combined-output" class="output-box scrollable"></div>
+              <div id="pdf-pages-output" class="pages-list hidden"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: EXCEL AUTOMATION -->
+        <section id="view-excel" class="view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Upload Excel Workbook</h2>
+                <p class="card-subtitle">Analyze worksheets, missing values, duplicates, and numeric statistics (.xlsx, max 10 MB)</p>
+              </div>
+            </div>
+            <form id="excel-upload-form" class="form-stack">
+              <div id="excel-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Select or drop an Excel file">
+                <input id="excel-file-input" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="file-input-hidden" />
+                <div class="dropzone-icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+                </div>
+                <div class="dropzone-title">Drop an .xlsx workbook here, or <span class="link-text">browse</span></div>
+                <div class="dropzone-sub" id="excel-selected-name">Only .xlsx files up to 10 MB are accepted</div>
+              </div>
+              <div id="excel-error" class="inline-error hidden" role="alert"></div>
+              <div class="btn-row">
+                <button id="excel-submit-btn" type="submit" class="btn btn-primary" disabled>
+                  <span class="btn-text">Analyze Workbook</span>
+                </button>
+                <button id="excel-clear-btn" type="button" class="btn btn-secondary">Clear</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="excel-result-section" class="result-stack hidden">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 id="excel-workbook-title" class="card-title">Workbook Analysis</h2>
+                  <p id="excel-workbook-meta" class="card-subtitle">—</p>
+                </div>
+                <a id="excel-download-link" href="#" class="btn btn-primary btn-sm" download>Download Excel Report</a>
+              </div>
+              <div id="excel-sheet-tabs" class="tabs inline-tabs" role="tablist"></div>
+              <div id="excel-sheet-content"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: SMART FILE ORGANIZER -->
+        <section id="view-files" class="view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Smart File Organizer</h2>
+                <p class="card-subtitle">Upload multiple files (max 10 MB each, up to 50 files) to categorize automatically</p>
+              </div>
+            </div>
+
+            <div class="category-chips">
+              <span class="chip">Images</span>
+              <span class="chip">Documents</span>
+              <span class="chip">PDFs</span>
+              <span class="chip">Spreadsheets</span>
+              <span class="chip">Videos</span>
+              <span class="chip">Audio</span>
+              <span class="chip">Archives</span>
+              <span class="chip muted">Others</span>
+            </div>
+
+            <form id="files-organize-form" class="form-stack">
+              <div id="files-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Select or drop multiple files">
+                <input id="files-file-input" type="file" multiple class="file-input-hidden" />
+                <div class="dropzone-icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <div class="dropzone-title">Drop files here, or <span class="link-text">browse multiple</span></div>
+                <div class="dropzone-sub">Originals are never deleted or overwritten; unique IDs prevent collisions</div>
+              </div>
+
+              <div id="files-queue-list" class="queue-list hidden"></div>
+              <div id="files-error" class="inline-error hidden" role="alert"></div>
+
+              <div class="btn-row">
+                <button id="files-submit-btn" type="submit" class="btn btn-primary" disabled>
+                  <span class="btn-text">Organize Files</span>
+                </button>
+                <button id="files-clear-btn" type="button" class="btn btn-secondary">Clear Selection</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="files-results-card" class="card hidden">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Organization Results</h2>
+                <p id="files-results-summary" class="card-subtitle">—</p>
+              </div>
+            </div>
+            <div id="files-results-table" class="table-responsive"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Current Runtime File History</h2>
+                <p class="card-subtitle">Live records from <code>GET /api/files/history</code></p>
+              </div>
+              <button id="files-history-refresh" type="button" class="btn btn-secondary btn-sm">Refresh</button>
+            </div>
+            <div id="files-history-container" class="table-responsive">
+              <div class="empty-state">No files organized during this runtime yet.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: EMAIL DRAFT GENERATOR -->
+        <section id="view-email" class="view">
+          <div class="split-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Compose Draft Request</h2>
+                  <p class="card-subtitle">AutoFlow AI drafts only — emails are never sent automatically</p>
+                </div>
+              </div>
+              <form id="email-form" class="form-stack">
+                <div class="form-group">
+                  <label for="email-description">Email Description <span class="required">*</span></label>
+                  <textarea id="email-description" rows="4" maxlength="2000" placeholder="e.g., Follow up after a product demo and ask to schedule a next call..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label>Tone</label>
+                  <div id="email-tone-group" class="segmented-control" role="radiogroup" aria-label="Email tone">
+                    <button type="button" class="segment-btn active" data-tone="Professional">Professional</button>
+                    <button type="button" class="segment-btn" data-tone="Formal">Formal</button>
+                    <button type="button" class="segment-btn" data-tone="Friendly">Friendly</button>
+                    <button type="button" class="segment-btn" data-tone="Concise">Concise</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="email-recipient">Recipient Context <span class="optional">(optional)</span></label>
+                  <input id="email-recipient" type="text" maxlength="500" placeholder="e.g., Hiring manager at Acme Corp" />
+                </div>
+
+                <div class="form-group">
+                  <label for="email-instructions">Additional Instructions <span class="optional">(optional)</span></label>
+                  <textarea id="email-instructions" rows="2" maxlength="1000" placeholder="e.g., Keep under 120 words and include a placeholder for the date"></textarea>
+                </div>
+
+                <div id="email-error" class="inline-error hidden" role="alert"></div>
+
+                <div class="btn-row">
+                  <button id="email-submit-btn" type="submit" class="btn btn-primary">
+                    <span class="btn-text">Generate Draft</span>
+                  </button>
+                  <button id="email-clear-btn" type="button" class="btn btn-secondary">Clear</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card output-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Generated Email Draft</h2>
+                  <p id="email-result-tone" class="card-subtitle">Missing details use bracketed placeholders</p>
+                </div>
+              </div>
+
+              <div id="email-empty-state" class="output-box empty">
+                Fill out the request form to generate a structured subject and body.
+              </div>
+
+              <div id="email-result-panel" class="email-result-panel hidden">
+                <div class="email-field-header">
+                  <span class="field-label">Subject</span>
+                  <button id="email-copy-subject" type="button" class="btn btn-secondary btn-sm">Copy Subject</button>
+                </div>
+                <div id="email-subject-output" class="email-subject-box"></div>
+
+                <div class="email-field-header">
+                  <span class="field-label">Body</span>
+                  <button id="email-copy-body" type="button" class="btn btn-secondary btn-sm">Copy Body</button>
+                </div>
+                <div id="email-body-output" class="output-box scrollable"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: AUTOMATION HISTORY -->
+        <section id="view-history" class="view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Filter History</h2>
+                <p class="card-subtitle">Query persistent SQLite records across all modules</p>
+              </div>
+            </div>
+            <form id="history-filter-form" class="filter-bar">
+              <div class="form-group">
+                <label for="history-filter-module">Module</label>
+                <select id="history-filter-module">
+                  <option value="">All modules</option>
+                  <option value="ai">AI Processing</option>
+                  <option value="pdf">PDF Automation</option>
+                  <option value="excel">Excel Automation</option>
+                  <option value="files">File Organizer</option>
+                  <option value="email">Email Drafts</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="history-filter-status">Status</label>
+                <select id="history-filter-status">
+                  <option value="">All statuses</option>
+                  <option value="success">Success</option>
+                  <option value="failed">Failed</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="history-filter-start">Start Date</label>
+                <input id="history-filter-start" type="date" />
+              </div>
+              <div class="form-group">
+                <label for="history-filter-end">End Date</label>
+                <input id="history-filter-end" type="date" />
+              </div>
+              <div class="filter-actions">
+                <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+                <button id="history-filter-reset" type="button" class="btn btn-secondary btn-sm">Reset</button>
+              </div>
+            </form>
+            <div id="history-error" class="inline-error hidden" role="alert"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Execution Records</h2>
+                <p id="history-count-label" class="card-subtitle">Loading records...</p>
+              </div>
+              <div class="page-size-wrap">
+                <label for="history-page-size" class="muted-text">Per page:</label>
+                <select id="history-page-size" class="compact-select">
+                  <option value="10">10</option>
+                  <option value="20" selected>20</option>
+                  <option value="50">50</option>
+                </select>
+              </div>
+            </div>
+            <div id="history-table-container" class="table-responsive">
+              <div class="empty-state">Loading automation history...</div>
+            </div>
+            <div class="pagination-bar">
+              <span id="history-page-info" class="muted-text">Page 1 of 1</span>
+              <div class="btn-row">
+                <button id="history-prev-btn" type="button" class="btn btn-secondary btn-sm" disabled>Previous</button>
+                <button id="history-next-btn" type="button" class="btn btn-secondary btn-sm" disabled>Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- History Detail Modal -->
+  <div id="history-detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="history-modal-title" class="card-title">Operation Details</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="history-modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- API Settings Modal -->
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="settings-modal-title" class="card-title">API Configuration</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="settings-form" class="modal-body form-stack">
+        <div class="form-group">
+          <label for="api-base-url-input">Backend Base URL</label>
+          <input id="api-base-url-input" type="url" placeholder="http://127.0.0.1:8000" required />
+          <p class="field-hint">Stored locally in your browser. Never enter API keys here.</p>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary btn-sm">Save &amp; Reconnect</button>
+          <button id="settings-reset-btn" type="button" class="btn btn-secondary btn-sm">Reset Default</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Chart.js CDN (with built-in SVG/HTML fallback in dashboard.js if offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+
+  <!-- App Scripts -->
+  <script src="js/api.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/ai.js" defer></script>
+  <script src="js/pdf.js" defer></script>
+  <script src="js/excel.js" defer></script>
+  <script src="js/files.js" defer></script>
+  <script src="js/email.js" defer></script>
+  <script src="js/history.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
