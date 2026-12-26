@@ -71,7 +71,7 @@
 
     pill.className = "health-pill checking";
     label.textContent = "Checking API...";
-    offlineUrl.textContent = AutoFlowAPI.getBaseUrl();
+    offlineUrl.textContent = AutoFlowAPI.getBaseUrl() || window.location.origin;
 
     try {
       await AutoFlowAPI.checkHealth();
@@ -93,7 +93,7 @@
 
   function openSettingsModal() {
     const input = document.getElementById("api-base-url-input");
-    input.value = AutoFlowAPI.getBaseUrl();
+    input.value = AutoFlowAPI.getBaseUrl() || window.location.origin;
     document.getElementById("settings-modal").classList.remove("hidden");
   }
 
@@ -152,7 +152,7 @@
 
     document.getElementById("settings-reset-btn").addEventListener("click", () => {
       const resetUrl = AutoFlowAPI.resetBaseUrl();
-      document.getElementById("api-base-url-input").value = resetUrl;
+      document.getElementById("api-base-url-input").value = resetUrl || window.location.origin;
     });
 
     // Hash routing

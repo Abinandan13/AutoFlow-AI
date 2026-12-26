@@ -6,17 +6,19 @@
   "use strict";
 
   const STORAGE_KEY = "autoflow_api_base_url";
-  const DEFAULT_FALLBACK_URL = "http://127.0.0.1:8000";
+  const LOCAL_DEV_PORTS = new Set(["5500", "3000", "5173"]);
+  const DEFAULT_LOCAL_BACKEND_URL = "http://127.0.0.1:8000";
 
   function computeDefaultBaseUrl() {
     if (window.AUTOFLOW_API_BASE_URL) {
       return String(window.AUTOFLOW_API_BASE_URL).replace(/\/+$/, "");
     }
-    const { protocol, port, origin } = window.location;
-    if ((protocol === "http:" || protocol === "https:") && port === "8000") {
-      return origin;
+    const { protocol, port } = window.location;
+    if (protocol === "file:" || LOCAL_DEV_PORTS.has(port)) {
+      return DEFAULT_LOCAL_BACKEND_URL;
     }
-    return DEFAULT_FALLBACK_URL;
+    // Use relative API paths when served by FastAPI (e.g. Render or http://127.0.0.1:8000)
+    return "";
   }
 
   function getBaseUrl() {
@@ -227,7 +229,7 @@
     getBaseUrl,
     setBaseUrl,
     resetBaseUrl,
-    defaultFallbackUrl: DEFAULT_FALLBACK_URL,
+    defaultFallbackUrl: DEFAULT_LOCAL_BACKEND_URL,
     escapeHtml,
     formatDate,
     formatDuration,

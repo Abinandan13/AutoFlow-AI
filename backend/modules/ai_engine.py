@@ -92,9 +92,17 @@ class AIProviderError(AIEngineError):
 
 
 def _get_ai_provider() -> str:
-    """Resolve the active AI provider, defaulting to local Ollama."""
+    """Resolve the active AI provider, defaulting to local Ollama in local environments."""
     raw_provider = os.getenv("AI_PROVIDER", "").strip().lower()
     if not raw_provider or raw_provider == "none":
+        # On cloud hosts like Render, local Ollama is not running by default
+        if os.getenv("RENDER", "").strip().lower() in {"1", "true", "yes"}:
+            if os.getenv("OPENAI_API_KEY", "").strip():
+                return "openai"
+            raise AIConfigurationError(
+                "AI service is not configured for this cloud deployment. "
+                "Set OPENAI_API_KEY or run locally with Ollama."
+            )
         return DEFAULT_AI_PROVIDER
     if raw_provider not in SUPPORTED_AI_PROVIDERS:
         raise AIConfigurationError(

@@ -41,9 +41,8 @@ def _configure_temp_storage(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> 
 def test_root_endpoint_regression() -> None:
     response = client.get("/")
     assert response.status_code == 200
-    data = response.json()
-    assert data["status"] == "success"
-    assert data["project"] == "AutoFlow AI"
+    assert "text/html" in response.headers.get("content-type", "")
+    assert "AutoFlow AI" in response.text
 
 
 def test_health_endpoint_regression() -> None:
